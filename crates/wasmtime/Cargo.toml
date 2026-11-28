@@ -17,8 +17,9 @@ workspace = true
 
 [dependencies]
 wasmtime-environ = { workspace = true }
-# machopo: elise, machopo's GC, beside this checkout (`../third_party`).
-elise = { path = "../../../elise/crates/elise", optional = true }
+# machopo: elise, machopo's GC: its crates.io release, the one machopo builds
+# too (both have to be the same crate, as a store borrows the DOM's heap).
+elise = { version = "0.3.1", optional = true }
 wasmtime-jit-debug = { workspace = true, optional = true }
 wasmtime-jit-icache-coherence = { workspace = true, optional = true }
 wasmtime-cache = { workspace = true, optional = true }

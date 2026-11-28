@@ -1268,7 +1268,9 @@ checksum = "60b1af1c220855b6ceac025d3f6ecdd2b7c4894bfe9cd9bda4fbb4bc7c0d4cf0"
 
 [[package]]
 name = "elise"
-version = "0.2.1"
+version = "0.3.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "33c111005d5e645cf37a59735cf94ba17a3126915af671330f33a497995274f9"
 dependencies = [
  "elise-derive",
  "loom",
@@ -1280,7 +1282,9 @@ dependencies = [
 
 [[package]]
 name = "elise-derive"
-version = "0.2.1"
+version = "0.3.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a3f41e3e6571188212173f3a0d141d343852927ac76e893eb69b98282935a922"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -3326,7 +3330,7 @@ dependencies = [
  "errno",
  "libc",
  "linux-raw-sys 0.4.14",
- "windows-sys 0.52.0",
+ "windows-sys 0.59.0",
 ]
 
 [[package]]

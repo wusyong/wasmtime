@@ -6,7 +6,7 @@
 | Fork | https://github.com/wusyong/wasmtime (remote `origin`) |
 | Branch | `machopo`, from upstream's tag `v50.0.1` (`c307ec81de`); the fork's `main` is upstream's, untouched |
 | License | Apache-2.0 WITH LLVM-exception (`LICENSE`) |
-| Used by | machopo's `dom_wasm` (by path, version pinned), with `gc-elise` on: its stores borrow the DOM's heap (`Config::elise_heap_provider`, a `StoreSet`'s). Elise is beside it (`../elise`, by path), the one machopo builds too |
+| Used by | machopo's `dom_wasm` (by path, version pinned), with `gc-elise` on: its stores borrow the DOM's heap (`Config::elise_heap_provider`, a `StoreSet`'s). Elise is its crates.io release, the one machopo builds too |
 
 ## Why a fork
 
@@ -31,7 +31,17 @@ from outside; the collectors are modules of the `wasmtime` crate.
   borrowed from the embedder"): the DOM's and wasm's objects in one heap.
 - There is no heap limit: elise panics when its cage is full, and a store's
   `ResourceLimiter` doesn't apply.
-- Works with the elise commit machopo's `third_party.toml` pins beside it.
+- Works with the elise release in `crates/wasmtime/Cargo.toml` (0.3.1), the
+  one machopo builds. A change to elise is tried here before it is released
+  by patching it to a checkout beside this one, in a `.cargo/config.toml` in
+  the directory above `third_party/` (a path there is from that directory),
+  which machopo's build picks up too:
+
+  ```toml
+  [patch.crates-io]
+  elise = { path = "third_party/elise/crates/elise" }
+  elise-derive = { path = "third_party/elise/crates/elise-derive" }
+  ```
 - Built with the toolchain elise pins or newer (1.99; Wasmtime's own
   `rust-version` is 1.97).
 
@@ -228,7 +238,7 @@ Each is marked with a `machopo:` comment.
 - `winch/codegen/src/codegen/mod.rs`, `gc.rs`: Winch refuses to compile
   for elise; `build.rs`: the `gc-elise` builtins.
 - `crates/wasmtime`:
-  - `Cargo.toml`: the feature `gc-elise`, and elise by path.
+  - `Cargo.toml`: the feature `gc-elise`, and elise's crates.io release.
   - `src/config.rs`: `Collector::Elise` (never `Auto`), its runtime,
     `Config::elise_heap`, `Config::elise_heap_provider`.
   - `src/lib.rs`: `pub use elise`.
