@@ -49,7 +49,7 @@ def run(collector, target, filters):
     results = dict(RESULT.findall(output))
     if not results:
         if 'git submodule update' in output:
-            print('the spec tests need `git submodule update --init tests/spec_testsuite '
+            print('the spec tests need `git submodule update --init --checkout tests/spec_testsuite '
                   'tests/component-model`')
             return True
         print(output)

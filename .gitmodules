@@ -1,10 +1,17 @@
+# machopo: machopo depends on this fork as a Cargo git dependency, and
+# Cargo checks out every submodule of one unless it is `update = none`.
+# These are test data only: `git submodule update --init --checkout`
+# fetches them for the fork's own tests.
 [submodule "tests/spec_testsuite"]
 	path = tests/spec_testsuite
 	url = https://github.com/WebAssembly/testsuite
+	update = none
 [submodule "tests/wasi-testsuite"]
 	path = tests/wasi-testsuite
 	url = https://github.com/WebAssembly/wasi-testsuite.git
 	branch = prod/testsuite-base
+	update = none
 [submodule "tests/component-model"]
 	path = tests/component-model
 	url = https://github.com/WebAssembly/component-model
+	update = none

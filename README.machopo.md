@@ -279,6 +279,9 @@ Each is marked with a `machopo:` comment.
     the engine's GC runtime, and tells it of GC types it registers and
     unregisters.
 - `Cargo.toml`: the feature `gc-elise`.
+- `.gitmodules`: the test submodules are `update = none`, so Cargo, which
+  checks out every submodule of a git dependency, leaves them out of
+  machopo's builds.
 - `tests/all/main.rs`: `gc_engine()` takes elise with
   `WASMTIME_TEST_COLLECTOR=elise` (checking the heap after each GC) or
   `elise-stress` (a GC at every allocation, too); `tests/all/elise.rs`
@@ -322,7 +325,8 @@ is empty now.
 
 The spec tests and `crates/fuzzing`'s build script need the
 `tests/spec_testsuite` and `tests/component-model` submodules
-(`git submodule update --init tests/spec_testsuite tests/component-model`);
+(`git submodule update --init --checkout tests/spec_testsuite tests/component-model`:
+`--checkout`, as `.gitmodules` makes them `update = none`);
 without them, an empty directory `test` in `tests/component-model` lets
 them run `tests/misc_testsuite` alone. `crates/fuzzing`'s default feature `v8`
 downloads a prebuilt V8, hence `--no-default-features`.
